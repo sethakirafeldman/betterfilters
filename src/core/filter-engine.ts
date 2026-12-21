@@ -1,0 +1,4 @@
+import type { Product } from './product';
+import type { FilterState } from './filters';
+/** AND between filter groups; OR between values within each group. */
+export function filterProducts(products: Product[], filters: FilterState): Product[] { return products.filter(p => { if (filters.minPrice !== null && p.price < filters.minPrice) return false; if (filters.maxPrice !== null && p.price > filters.maxPrice) return false; if (filters.inStockOnly && p.available === false) return false; if (filters.vendors.length && !filters.vendors.includes(p.vendor ?? '')) return false; if (filters.colors.length && !filters.colors.some(v => p.colors.includes(v))) return false; if (filters.sizes.length && !filters.sizes.some(v => p.sizes.includes(v))) return false; return true; }); }
