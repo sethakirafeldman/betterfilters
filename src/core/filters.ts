@@ -1,0 +1,2 @@
+export interface FilterState { minPrice: number | null; maxPrice: number | null; inStockOnly: boolean; vendors: string[]; colors: string[]; sizes: string[]; }
+export const EMPTY_FILTERS: FilterState = { minPrice: null, maxPrice: null, inStockOnly: false, vendors: [], colors: [], sizes: [] };
