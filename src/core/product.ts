@@ -1,0 +1,1 @@
+export interface Product { id: string; title: string; url: string; price: number; compareAtPrice?: number; available?: boolean; vendor?: string; productType?: string; colors: string[]; sizes: string[]; tags: string[]; }
